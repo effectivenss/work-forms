@@ -67,6 +67,18 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://effectivenss.github.io/work-forms/posts/work-handover.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://effectivenss.github.io/work-forms/posts/print-work-handover.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://effectivenss.github.io/work-forms/about.html</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
