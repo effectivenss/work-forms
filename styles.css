@@ -919,3 +919,15 @@ body { font-size: 17px; line-height: 1.8; letter-spacing: -0.012em; }
 .more-dl h2 { font-size: 1rem; letter-spacing: -0.02em; }
 
 .footer-mark { --svg-accent: var(--accent-bright, #6ee7b7); }
+
+/* 모바일 헤더: 메뉴를 한 줄 가로 스크롤로 정돈해 헤더 높이 최소화 */
+@media (max-width: 720px) {
+  .site-nav {
+    flex-wrap: nowrap; width: 100%; overflow-x: auto; margin-left: 0;
+    padding: 2px 0 4px; justify-content: flex-start;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .site-nav::-webkit-scrollbar { display: none; }
+  .site-nav a { flex: 0 0 auto; white-space: nowrap; }
+  .site-nav a.nav-contact { margin-left: 6px; }
+}
