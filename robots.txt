@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://effectivenss.github.io/work-forms/sitemap.xml
