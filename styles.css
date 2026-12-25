@@ -1096,3 +1096,37 @@ body { font-size: 17px; line-height: 1.8; letter-spacing: -0.012em; }
   .table-wrap tbody td.num { text-align: left !important; }
   .table-wrap tbody td small { display: block; font-size: .8rem; color: var(--muted); margin-top: 2px; }
 }
+
+
+/* ===== 쿠팡 파트너스 추천 상품 박스 (공통) ===== */
+.cp-ad-box {
+  width: 100%; max-width: 100%;
+  margin: 30px 0 6px;
+  padding: 14px 16px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+.cp-ad-box .cp-ad-badge {
+  display: block;
+  margin: 0 0 8px;
+  font-size: .74rem; font-weight: 700; letter-spacing: .02em; line-height: 1.5;
+  color: var(--muted);
+}
+.cp-ad-box .cp-widget-wrap {
+  width: 100%; max-width: 100%;
+  overflow: hidden;
+}
+.cp-ad-box .cp-widget-wrap ins { max-width: 100%; }
+.cp-ad-box .cp-widget-wrap iframe { max-width: 100%; border: 0; }
+.cp-ad-box .cp-disclosure {
+  margin: 10px 0 0;
+  font-size: 12px; font-weight: 500; line-height: 1.55; letter-spacing: -0.005em;
+  color: var(--muted);
+  word-break: keep-all; overflow-wrap: anywhere;
+}
+@media (max-width: 560px) {
+  .cp-ad-box { padding: 12px 12px 10px; margin: 26px 0 4px; }
+}
