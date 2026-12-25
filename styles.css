@@ -931,3 +931,168 @@ body { font-size: 17px; line-height: 1.8; letter-spacing: -0.012em; }
   .site-nav a { flex: 0 0 auto; white-space: nowrap; }
   .site-nav a.nav-contact { margin-left: 6px; }
 }
+
+/* ==========================================================================
+   인라인 계산기 (글 본문 직접 계산) — ic- 접두사
+   ========================================================================== */
+.ic-box {
+  margin: 1.5em 0 1.8em;
+  border: 1px solid color-mix(in srgb, var(--accent) 38%, var(--border));
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  scroll-margin-top: 80px;
+  text-align: left;
+}
+.ic-head {
+  display: flex; flex-direction: column; gap: 2px;
+  padding: 15px 18px 13px;
+  background: linear-gradient(120deg, var(--brand) 0%, var(--brand-600) 100%);
+  border-top: 4px solid var(--accent);
+  color: #fff;
+}
+.ic-head .ic-kicker { font-size: .68rem; font-weight: 700; letter-spacing: .12em; color: var(--accent-bright); }
+.ic-head strong { font-size: 1.03rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.45; color: #fff; }
+.ic-head .ic-sub { font-size: .8rem; color: rgba(255, 255, 255, .86); line-height: 1.58; }
+.ic-body {
+  display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr);
+  gap: 16px; padding: 16px 18px 14px; align-items: start;
+}
+.ic-inputs { min-width: 0; }
+.ic-result {
+  min-width: 0; background: var(--bg); border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px 16px 12px;
+}
+.ic-result .res-main { font-size: clamp(1.35rem, 3vw, 1.7rem); }
+.ic-box .res-list { list-style: none; margin: 0; padding-left: 0; }
+.post-body .ic-box ul.res-list { margin: 0; padding-left: 0; }
+.ic-box .res-list li { margin: 0; }
+.ic-box .res-row { padding: 7px 0; font-size: .86rem; gap: 10px; }
+.ic-box .res-row .v { white-space: nowrap; }
+.ic-box .res-row .k { min-width: 0; }
+.ic-box .res-kicker { font-size: .72rem; }
+.ic-box .res-note { font-size: .78rem; margin: 6px 0 10px; line-height: 1.55; }
+.ic-box .res-note:last-child { margin-bottom: 0; }
+.ic-box .field { margin-bottom: 11px; }
+.ic-box .field:last-child { margin-bottom: 0; }
+.ic-box .field label, .ic-box .field .label, .ic-box .label { font-size: .82rem; font-weight: 700; color: var(--ink); }
+.ic-box .field input, .ic-box .field select { padding: 9px 11px; font-size: .97rem; }
+.ic-box .field input[type="date"] { padding: 8px 10px; }
+.ic-box .field-row { gap: 10px; }
+.ic-box .hint { font-size: .75rem; color: var(--muted); line-height: 1.55; margin: 8px 0 0; }
+.ic-box .seg button { font-size: .8rem; padding: 8px 10px; }
+.ic-box .preset-row { margin: 0 0 12px; }
+.ic-box .preset-btn { font-size: .76rem; padding: 5px 10px; }
+.ic-box .calc-alert { margin: 8px 0 0; font-size: .78rem; }
+.ic-box .verdict { margin: 12px 0 0; padding: 10px 12px; font-size: .85rem; line-height: 1.58; }
+.ic-box .bar-chart { margin: 12px 0 4px; gap: 10px; }
+.ic-box .bar-row .bar-top { font-size: .78rem; }
+.ic-box .bar-track { height: 13px; }
+.ic-box .calc-group { padding: 12px 12px 2px; margin: 0 0 10px; }
+.ic-box .calc-group-title { font-size: .86rem; margin-bottom: 8px; }
+.ic-box .calc-group-title .tag { width: 20px; height: 20px; font-size: .72rem; }
+.ic-box .calc-sub { font-size: .8rem; margin: 0 0 10px; }
+.ic-box .field-row.three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.ic-reset-row { display: flex; align-items: center; justify-content: space-between; gap: 6px 10px; flex-wrap: wrap; margin: 0 0 6px; }
+.ic-reset-row .preset-btn { font-size: .72rem; padding: 4px 9px; }
+.ic-box .seg + .calc-group { margin-top: 12px; }
+.ic-subpanel + .ic-subpanel { margin-top: 16px; padding-top: 15px; border-top: 1px dashed var(--border-strong); }
+.ic-box .ic-subpanel h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: .95rem; line-height: 1.4; color: var(--brand); }
+.ic-box .ic-subpanel h3 .tag { display: inline-grid; place-items: center; width: 21px; height: 21px; border-radius: 7px; background: var(--brand); color: #fff; font-size: .74rem; font-weight: 800; flex: none; }
+.ic-foot {
+  margin: 0; padding: 9px 18px 11px; border-top: 1px solid var(--line-soft);
+  background: var(--warm-soft); color: var(--muted); font-size: .75rem; line-height: 1.58;
+}
+.ic-foot a { font-weight: 700; white-space: nowrap; }
+.ic-jump {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px 14px; flex-wrap: wrap;
+  margin: 1.4em 0 1.5em; padding: 11px 15px; border-radius: 12px;
+  border: 1px dashed color-mix(in srgb, var(--accent) 45%, var(--border));
+  background: color-mix(in srgb, var(--accent-soft) 45%, var(--surface));
+  font-size: .87rem; line-height: 1.55;
+}
+.ic-jump span { min-width: 0; flex: 1 1 220px; color: var(--ink); }
+.ic-jump a {
+  display: inline-block; flex: none; text-decoration: none; white-space: nowrap;
+  background: var(--brand); color: #fff; font-weight: 700; font-size: .82rem;
+  padding: 8px 13px; border-radius: 9px;
+}
+.ic-jump a:hover { background: var(--accent); color: #fff; }
+
+@media (max-width: 860px) {
+  .ic-body { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .ic-box { scroll-margin-top: 122px; }
+}
+@media (max-width: 560px) {
+  .ic-body { padding: 13px 13px 12px; gap: 13px; }
+  .ic-head { padding: 12px 14px 11px; }
+  .ic-head strong { font-size: .98rem; }
+  .ic-foot { padding: 8px 14px 10px; }
+  .ic-result { padding: 12px 13px 10px; }
+  .ic-box .field-row.three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .ic-box .field input, .ic-box .field select { padding: 8px 9px; font-size: .92rem; }
+  .ic-box .field input[type="date"] { font-size: .88rem; padding: 8px 7px; }
+  .ic-box .field label, .ic-box .field .label, .ic-box .label { font-size: .78rem; }
+  .ic-box .seg button { font-size: .76rem; padding: 8px 9px; }
+  .ic-jump a { width: 100%; text-align: center; white-space: normal; }
+}
+
+/* ==========================================================================
+   모바일 최적화 — 표 카드형 전환(≤640px) · 이미지·SVG 한 화면 맞춤
+   (인쇄용 양식 print-*.html의 .print-table은 .table-wrap이 아니므로 제외)
+   ========================================================================== */
+@media (max-width: 640px) {
+  /* 본문 이미지·SVG·차트: 인라인 min-width를 풀어 가로 스크롤 없이 한 화면에 */
+  .post-body img, .post-body svg,
+  .post-thumb img, .post-figure img, .post-figure svg {
+    width: 100% !important; min-width: 0 !important; max-width: 100% !important; height: auto !important; display: block;
+  }
+  .post-body figure, .post-figure { max-width: 100%; overflow-x: visible !important; }
+  .post-body figure > div { overflow-x: visible !important; max-width: 100%; }
+
+  /* 표: 헤더 행을 숨기고 한 행 = 한 장의 카드로 세로 배치 */
+  .table-wrap {
+    overflow-x: visible; border: 0; border-radius: 0; background: transparent;
+    margin: 1.1em 0 1.4em; -webkit-overflow-scrolling: auto;
+  }
+  .table-wrap table {
+    display: block; width: 100%; min-width: 0 !important; border-collapse: collapse;
+    font-size: .9rem; line-height: 1.6;
+  }
+  .table-wrap caption {
+    display: block; text-align: left; font-size: .82rem; font-weight: 700;
+    color: var(--brand); padding: 0 0 8px; line-height: 1.5;
+  }
+  .table-wrap thead { display: none; }
+  .table-wrap tbody { display: block; }
+  .table-wrap tbody tr {
+    display: block; margin: 0 0 10px; padding: 11px 14px 9px;
+    border: 1px solid var(--border); border-radius: 12px;
+    background: var(--bg) !important; box-shadow: 0 1px 2px rgba(16, 24, 40, .04);
+  }
+  .table-wrap tbody tr:last-child { margin-bottom: 0; }
+  .table-wrap tbody tr > * {
+    display: block; width: auto; padding: 5px 0 !important; border: 0 !important;
+    background: transparent !important; text-align: left !important; white-space: normal !important;
+    font-size: .9rem; line-height: 1.6;
+  }
+  .table-wrap tbody tr > :first-child {
+    padding: 0 0 7px !important; margin-bottom: 6px;
+    border-bottom: 1px solid var(--border) !important;
+    font-size: .96rem; font-weight: 800; color: var(--brand); line-height: 1.45;
+  }
+  .table-wrap tbody tr > td:first-child[data-label]::before {
+    content: attr(data-label); display: block; margin-bottom: 1px;
+    font-size: .71rem; font-weight: 700; letter-spacing: .02em; color: var(--accent-ink); line-height: 1.4;
+  }
+  .table-wrap tbody tr > *:not(:first-child)::before {
+    content: attr(data-label); display: block; margin-bottom: 1px;
+    font-size: .71rem; font-weight: 700; letter-spacing: .02em; color: var(--accent-ink); line-height: 1.4;
+  }
+  .table-wrap tbody tr > *.is-empty { display: none; }
+  .table-wrap tbody td.num { text-align: left !important; }
+  .table-wrap tbody td small { display: block; font-size: .8rem; color: var(--muted); margin-top: 2px; }
+}

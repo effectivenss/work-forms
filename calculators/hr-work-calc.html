@@ -270,6 +270,24 @@
     });
   });
 
+  /* URL로 탭 바로 열기: ?tab=leave / #leave → ② 연차, ?tab=severance / #severance → ① 퇴직금 */
+  function tabFromUrl() {
+    var map = { leave: 1, annual: 1, vacation: 1, '연차': 1, severance: 0, retire: 0, '퇴직금': 0 };
+    var q = '';
+    try { q = (new URLSearchParams(location.search).get('tab') || '').toLowerCase(); } catch (e) { q = ''; }
+    var h = '';
+    try { h = decodeURIComponent((location.hash || '').replace(/^#/, '')).toLowerCase(); } catch (e) { h = ''; }
+    if (q && Object.prototype.hasOwnProperty.call(map, q)) return map[q];
+    if (h && Object.prototype.hasOwnProperty.call(map, h)) return map[h];
+    return -1;
+  }
+  var urlTab = tabFromUrl();
+  if (urlTab >= 0) selectTab(urlTab);
+  window.addEventListener('hashchange', function () {
+    var t = tabFromUrl();
+    if (t >= 0) selectTab(t);
+  });
+
   /* ① 퇴직금 */
   var sHire = $('s-hire'), sLeave = $('s-leave'), sWages = $('s-wages3'), sBonus = $('s-bonus'), sAnnualEl = $('s-annual');
 

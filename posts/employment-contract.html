@@ -67,7 +67,7 @@
       <a href="../index.html">홈</a>
       <a href="../index.html#categories">카테고리</a>
       <a href="../index.html#posts">양식 목록</a>
-      <a href="../calculators/hr-work-calc.html">계산기</a>
+      <a href="../calculators/hr-work-calc.html?tab=leave">계산기</a>
       <a href="../about.html">소개</a>
       <a class="nav-contact" href="../contact.html">광고·제휴 문의</a>
     </nav>
@@ -123,13 +123,232 @@
 </ol>
 </div>
 
-<div class="calc-cta">
-  <div class="cta-text">
-    <strong>퇴직금·연차 발생일수 계산해 보기</strong>
-    <span>입사일·퇴사일과 최근 3개월 급여로 예상 퇴직금을, 입사일과 기준일로 연차 발생일수를 바로 계산합니다.</span>
+<div class="ic-box" id="ic-leave">
+  <div class="ic-head">
+    <span class="ic-kicker">바로 계산 · 연차 · 퇴직금</span>
+    <strong>연차 발생일수·예상 퇴직금 바로 계산</strong>
+    <span class="ic-sub">입사일·기준일만 넣으면 연차 발생일수가, 입사일·퇴사일과 최근 3개월 급여를 넣으면 예상 퇴직금이 이 자리에서 즉시 계산됩니다.</span>
   </div>
-  <a href="../calculators/hr-work-calc.html">계산기 열기 →</a>
+  <div class="ic-body">
+    <div class="ic-inputs">
+      <div class="ic-subpanel">
+        <h3><span class="tag">1</span>연차 발생일수</h3>
+        <div class="field-row">
+          <div class="field">
+            <label for="ich-a-hire">입사일</label>
+            <input id="ich-a-hire" type="date" value="2023-01-01">
+          </div>
+          <div class="field">
+            <label for="ich-a-ref">기준일</label>
+            <input id="ich-a-ref" type="date" value="2026-12-25">
+          </div>
+        </div>
+        <div class="preset-row" style="margin-bottom:6px">
+          <button type="button" class="preset-btn" id="ich-a-today">기준일을 오늘로</button>
+        </div>
+        <div class="calc-alert" id="ich-a-alert" hidden></div>
+      </div>
+      <div class="ic-subpanel">
+        <h3><span class="tag">2</span>퇴직금</h3>
+        <div class="field-row">
+          <div class="field">
+            <label for="ich-s-hire">입사일</label>
+            <input id="ich-s-hire" type="date" value="2022-01-01">
+          </div>
+          <div class="field">
+            <label for="ich-s-leave">퇴사일 (마지막 근무일)</label>
+            <input id="ich-s-leave" type="date" value="2026-12-31">
+          </div>
+        </div>
+        <div class="field">
+          <label for="ich-s-wages3">최근 3개월 급여 총액 (세전, 원)</label>
+          <input id="ich-s-wages3" type="number" inputmode="numeric" min="0" step="10000" value="9000000">
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="ich-s-bonus">연간 상여금 (원)</label>
+            <input id="ich-s-bonus" type="number" inputmode="numeric" min="0" step="100000" value="0">
+          </div>
+          <div class="field">
+            <label for="ich-s-annual">연차수당 (원)</label>
+            <input id="ich-s-annual" type="number" inputmode="numeric" min="0" step="100000" value="0">
+          </div>
+        </div>
+        <div class="calc-alert" id="ich-s-alert" hidden></div>
+      </div>
+    </div>
+    <aside class="ic-result" aria-live="polite">
+      <div class="ic-subpanel">
+        <p class="res-kicker">발생 연차일수</p>
+        <p class="res-main" id="ich-a-main">16일</p>
+        <p class="res-note" id="ich-a-note">입사 3년 경과 · 기본 15일 + 가산 1일</p>
+        <ul class="res-list">
+          <li class="res-row"><span class="k">재직기간</span><span class="v" id="ich-a-period">3년 11개월</span></li>
+          <li class="res-row"><span class="k" id="ich-a-kbase">기본 연차</span><span class="v" id="ich-a-base">15일</span></li>
+          <li class="res-row"><span class="k" id="ich-a-kextra">가산 연차 (3년째부터 2년마다 +1일)</span><span class="v" id="ich-a-extra">1일</span></li>
+          <li class="res-row is-total"><span class="k" id="ich-a-knext">다음 가산 시점</span><span class="v" id="ich-a-next">5년째 · 17일</span></li>
+        </ul>
+      </div>
+      <div class="ic-subpanel">
+        <p class="res-kicker">예상 퇴직금</p>
+        <p class="res-main" id="ich-s-main">14,681,953원</p>
+        <p class="res-note" id="ich-s-note">1일 평균임금 97,826원 × 30일 × 1,826일 ÷ 365</p>
+        <ul class="res-list">
+          <li class="res-row"><span class="k">재직일수</span><span class="v" id="ich-s-days">1,826일 (5년 0개월)</span></li>
+          <li class="res-row"><span class="k">평균임금 산정기간</span><span class="v" id="ich-s-period">2026.10.01 ~ 2026.12.31 (92일)</span></li>
+          <li class="res-row"><span class="k">최근 3개월 급여 총액</span><span class="v" id="ich-s-wages">9,000,000원</span></li>
+          <li class="res-row"><span class="k">1일 평균임금</span><span class="v" id="ich-s-avg">97,826원</span></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+  <p class="ic-foot">모의 계산 참고용이며 실제 퇴직금·연차는 근로기준법과 회사 취업규칙, 실제 임금 내역에 따라 달라질 수 있습니다. <a href="../calculators/hr-work-calc.html?tab=leave">큰 화면 계산기로 열기 →</a></p>
 </div>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var num = function (el) { var v = parseFloat(el.value); return isFinite(v) ? v : 0; };
+  var won = function (n) { return Math.round(n).toLocaleString('ko-KR') + '원'; };
+  var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+
+  function parseDate(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || '');
+    if (!m) return null;
+    var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    if (isNaN(d.getTime()) || d.getUTCMonth() !== +m[2] - 1 || d.getUTCDate() !== +m[3]) return null;
+    return d;
+  }
+  function daysBetween(a, b) { return Math.round((b.getTime() - a.getTime()) / 86400000); }
+  function addMonths(d, n) {
+    var y = d.getUTCFullYear();
+    var m = d.getUTCMonth() + n;
+    var day = d.getUTCDate();
+    var last = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+    return new Date(Date.UTC(y, m, Math.min(day, last)));
+  }
+  function fmtDate(d) {
+    return d.getUTCFullYear() + '.' + pad(d.getUTCMonth() + 1) + '.' + pad(d.getUTCDate());
+  }
+  function diffYM(start, end) {
+    var y = 0, m = 0;
+    while (addMonths(start, (y + 1) * 12) <= end) y += 1;
+    while (addMonths(start, y * 12 + m + 1) <= end) m += 1;
+    return { y: y, m: m };
+  }
+
+  /* ① 연차 발생일수 */
+  var aHire = $('ich-a-hire'), aRef = $('ich-a-ref');
+  function calcAnnual() {
+    var hire = parseDate(aHire.value), ref = parseDate(aRef.value);
+    var alertEl = $('ich-a-alert');
+    if (!hire || !ref) {
+      alertEl.hidden = false;
+      alertEl.textContent = '입사일과 기준일을 모두 입력하세요.';
+      return;
+    }
+    if (ref < hire) {
+      alertEl.hidden = false;
+      alertEl.textContent = '기준일이 입사일보다 앞입니다. 날짜를 확인하세요.';
+      return;
+    }
+    alertEl.hidden = true;
+    var ym = diffYM(hire, ref);
+    $('ich-a-period').textContent = ym.y + '년 ' + ym.m + '개월';
+    if (ym.y === 0) {
+      var months = 0;
+      while (months < 11 && addMonths(hire, months + 1) <= ref) months += 1;
+      $('ich-a-main').textContent = months + '일';
+      $('ich-a-note').textContent = '입사 ' + ym.m + '개월 경과 · 1년 미만은 매월 개근 시 1일(최대 11일)';
+      $('ich-a-kbase').textContent = '1년 이상 연차';
+      $('ich-a-base').textContent = '해당 없음 (1년 미만)';
+      $('ich-a-kextra').textContent = '월별 발생 연차';
+      $('ich-a-extra').textContent = months + '일 (개근 월수 ' + months + '개월)';
+      $('ich-a-knext').textContent = '입사 1년이 되면';
+      $('ich-a-next').textContent = '15일 새로 발생';
+    } else {
+      var base = 15;
+      var extra = ym.y >= 3 ? Math.min(10, Math.floor((ym.y - 1) / 2)) : 0;
+      var total = Math.min(25, base + extra);
+      var nextText;
+      if (total >= 25) {
+        nextText = '최대 25일 도달';
+      } else {
+        var nextYears = ym.y < 3 ? 3 : ((Math.floor((ym.y - 1) / 2) + 1) * 2 + 1);
+        var nextExtra = Math.min(10, Math.floor((nextYears - 1) / 2));
+        nextText = nextYears + '년째 · ' + (15 + nextExtra) + '일';
+      }
+      $('ich-a-main').textContent = total + '일';
+      $('ich-a-note').textContent = '입사 ' + ym.y + '년 경과 · 기본 15일' + (extra > 0 ? ' + 가산 ' + extra + '일' : '');
+      $('ich-a-kbase').textContent = '기본 연차';
+      $('ich-a-base').textContent = base + '일';
+      $('ich-a-kextra').textContent = '가산 연차 (3년째부터 2년마다 +1일)';
+      $('ich-a-extra').textContent = extra + '일';
+      $('ich-a-knext').textContent = '다음 가산 시점';
+      $('ich-a-next').textContent = nextText;
+    }
+  }
+  aHire.addEventListener('input', calcAnnual);
+  aRef.addEventListener('input', calcAnnual);
+  $('ich-a-today').addEventListener('click', function () {
+    var now = new Date();
+    aRef.value = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
+    calcAnnual();
+  });
+  calcAnnual();
+
+  /* ② 퇴직금 */
+  var sHire = $('ich-s-hire'), sLeave = $('ich-s-leave'), sWages = $('ich-s-wages3'), sBonus = $('ich-s-bonus'), sAnnualEl = $('ich-s-annual');
+  function calcSeverance() {
+    var hire = parseDate(sHire.value), leave = parseDate(sLeave.value);
+    var alertEl = $('ich-s-alert');
+    var msgs = [];
+    if (!hire || !leave) {
+      alertEl.hidden = false;
+      alertEl.textContent = '입사일과 퇴사일을 모두 입력하세요.';
+      return;
+    }
+    if (leave < hire) {
+      alertEl.hidden = false;
+      alertEl.textContent = '퇴사일이 입사일보다 앞입니다. 날짜를 확인하세요.';
+      $('ich-s-main').textContent = '0원';
+      $('ich-s-note').textContent = '날짜를 다시 확인해 주세요';
+      $('ich-s-days').textContent = '–';
+      $('ich-s-period').textContent = '–';
+      $('ich-s-wages').textContent = '0원';
+      $('ich-s-avg').textContent = '0원';
+      return;
+    }
+    var serviceDays = daysBetween(hire, leave) + 1;
+    var ym = diffYM(hire, new Date(leave.getTime() + 86400000));
+    var wages3 = Math.max(0, num(sWages));
+    var bonus = Math.max(0, num(sBonus));
+    var annual = Math.max(0, num(sAnnualEl));
+    var bonusReflect = bonus * 3 / 12;
+    var annualReflect = annual * 3 / 12;
+    var endPlus = new Date(leave.getTime() + 86400000);
+    var start3 = addMonths(endPlus, -3);
+    var days3 = daysBetween(start3, leave) + 1;
+    var wageBase = wages3 + bonusReflect + annualReflect;
+    var avgDaily = days3 > 0 ? wageBase / days3 : 0;
+    var severance = serviceDays < 365 ? 0 : Math.floor(avgDaily * 30 * serviceDays / 365);
+    var avgDailyRounded = Math.round(avgDaily);
+    $('ich-s-main').textContent = won(severance);
+    $('ich-s-note').textContent = serviceDays < 365
+      ? '재직일수 ' + serviceDays.toLocaleString('ko-KR') + '일 — 1년(365일) 미만이라 퇴직금이 발생하지 않습니다'
+      : '1일 평균임금 ' + won(avgDailyRounded) + ' × 30일 × ' + serviceDays.toLocaleString('ko-KR') + '일 ÷ 365';
+    $('ich-s-days').textContent = serviceDays.toLocaleString('ko-KR') + '일 (' + ym.y + '년 ' + ym.m + '개월)';
+    $('ich-s-period').textContent = fmtDate(start3) + ' ~ ' + fmtDate(leave) + ' (' + days3 + '일)';
+    $('ich-s-wages').textContent = won(wages3);
+    $('ich-s-avg').textContent = won(avgDailyRounded);
+    if (serviceDays < 365) msgs.push('재직기간이 1년(365일) 미만이어 법정 퇴직금이 발생하지 않습니다. (법정 퇴직금은 계속근로기간 1년 이상)');
+    if (days3 <= 0) msgs.push('평균임금 산정기간을 계산할 수 없습니다. 퇴사일을 확인하세요.');
+    if (msgs.length) { alertEl.hidden = false; alertEl.textContent = msgs.join(' '); } else { alertEl.hidden = true; }
+  }
+  [sHire, sLeave, sWages, sBonus, sAnnualEl].forEach(function (el) { el.addEventListener('input', calcSeverance); });
+  calcSeverance();
+})();
+</script>
 
 <section id="s1">
 <h2>1. 근로계약서, 언제 써야 할까</h2>
@@ -194,13 +413,13 @@
 <tr><th>항목</th><th>근거</th><th>양식의 해당 부분</th><th>서면 교부 필요</th></tr>
 </thead>
 <tbody>
-<tr><td>임금</td><td>근로기준법 제17조 제1항</td><td>제4조, 임금표</td><td>구성항목·계산방법·지급방법은 서면 필요</td></tr>
-<tr><td>소정근로시간</td><td>제17조 제1항</td><td>제3조</td><td>서면 필요</td></tr>
-<tr><td>휴일</td><td>제55조</td><td>제5조</td><td>서면 필요</td></tr>
-<tr><td>연차 유급휴가</td><td>제60조</td><td>제6조</td><td>서면 필요</td></tr>
-<tr><td>취업의 장소</td><td>시행령 제8조</td><td>제2조</td><td>명시 필요</td></tr>
-<tr><td>종사하여야 할 업무</td><td>시행령 제8조</td><td>제2조</td><td>명시 필요</td></tr>
-<tr><td>취업규칙·기숙사 규칙 사항</td><td>시행령 제8조</td><td>제9조</td><td>해당하는 경우</td></tr>
+<tr><td data-label="항목">임금</td><td data-label="근거">근로기준법 제17조 제1항</td><td data-label="양식의 해당 부분">제4조, 임금표</td><td data-label="서면 교부 필요">구성항목·계산방법·지급방법은 서면 필요</td></tr>
+<tr><td data-label="항목">소정근로시간</td><td data-label="근거">제17조 제1항</td><td data-label="양식의 해당 부분">제3조</td><td data-label="서면 교부 필요">서면 필요</td></tr>
+<tr><td data-label="항목">휴일</td><td data-label="근거">제55조</td><td data-label="양식의 해당 부분">제5조</td><td data-label="서면 교부 필요">서면 필요</td></tr>
+<tr><td data-label="항목">연차 유급휴가</td><td data-label="근거">제60조</td><td data-label="양식의 해당 부분">제6조</td><td data-label="서면 교부 필요">서면 필요</td></tr>
+<tr><td data-label="항목">취업의 장소</td><td data-label="근거">시행령 제8조</td><td data-label="양식의 해당 부분">제2조</td><td data-label="서면 교부 필요">명시 필요</td></tr>
+<tr><td data-label="항목">종사하여야 할 업무</td><td data-label="근거">시행령 제8조</td><td data-label="양식의 해당 부분">제2조</td><td data-label="서면 교부 필요">명시 필요</td></tr>
+<tr><td data-label="항목">취업규칙·기숙사 규칙 사항</td><td data-label="근거">시행령 제8조</td><td data-label="양식의 해당 부분">제9조</td><td data-label="서면 교부 필요">해당하는 경우</td></tr>
 </tbody>
 </table>
 </div>
@@ -213,11 +432,11 @@
 <tr><th>구분</th><th>기준</th><th>근거·메모</th></tr>
 </thead>
 <tbody>
-<tr><td>최저임금</td><td class="num">시간급 10,320원 · 월 2,156,880원</td><td>고용노동부고시 제2025-47호(2026.1.1.~12.31.). 월 환산은 주 40시간·209시간 기준</td></tr>
-<tr><td>수습기간 최저임금</td><td class="num">최저임금의 90% 이상</td><td>1년 이상 기간을 정한 계약 + 수습 시작 후 3개월 이내. 단순노무 직종은 제외(최저임금법 제5조, 시행령 제3조)</td></tr>
-<tr><td>주휴·연차</td><td>4주 평균 1주 15시간 이상이면 적용</td><td>15시간 미만이면 제55조·제60조 미적용(근로기준법 제18조 제3항)</td></tr>
-<tr><td>퇴직급여</td><td>1년 이상 계속근로 + 1주 15시간 이상</td><td>계속근로기간 1년에 30일분 이상의 평균임금(근로자퇴직급여 보장법 제4조·제8조)</td></tr>
-<tr><td>계약서 보존</td><td>근로관계가 끝난 날부터 3년</td><td>근로기준법 제42조, 시행령 제22조</td></tr>
+<tr><td data-label="구분">최저임금</td><td class="num" data-label="기준">시간급 10,320원 · 월 2,156,880원</td><td data-label="근거·메모">고용노동부고시 제2025-47호(2026.1.1.~12.31.). 월 환산은 주 40시간·209시간 기준</td></tr>
+<tr><td data-label="구분">수습기간 최저임금</td><td class="num" data-label="기준">최저임금의 90% 이상</td><td data-label="근거·메모">1년 이상 기간을 정한 계약 + 수습 시작 후 3개월 이내. 단순노무 직종은 제외(최저임금법 제5조, 시행령 제3조)</td></tr>
+<tr><td data-label="구분">주휴·연차</td><td data-label="기준">4주 평균 1주 15시간 이상이면 적용</td><td data-label="근거·메모">15시간 미만이면 제55조·제60조 미적용(근로기준법 제18조 제3항)</td></tr>
+<tr><td data-label="구분">퇴직급여</td><td data-label="기준">1년 이상 계속근로 + 1주 15시간 이상</td><td data-label="근거·메모">계속근로기간 1년에 30일분 이상의 평균임금(근로자퇴직급여 보장법 제4조·제8조)</td></tr>
+<tr><td data-label="구분">계약서 보존</td><td data-label="기준">근로관계가 끝난 날부터 3년</td><td data-label="근거·메모">근로기준법 제42조, 시행령 제22조</td></tr>
 </tbody>
 </table>
 </div>
@@ -251,10 +470,10 @@
 <tr><th>실수</th><th>바로잡는 방법</th></tr>
 </thead>
 <tbody>
-<tr><td>임금을 "월 250만원" 한 줄로 적음</td><td>기본급·수당·상여로 나누고, 계산방법과 지급일을 함께 적습니다.</td></tr>
-<tr><td>수습기간 감액 조건을 안 봄</td><td>1년 이상 계약, 수습 시작 후 3개월 이내, 최저임금의 90% 이상, 단순노무 제외를 모두 확인합니다.</td></tr>
-<tr><td>알바인데 주휴·연차 조항을 그대로 넣음</td><td>4주 평균 1주 15시간 이상인지 먼저 확인하고, 미만이면 적용하지 않는다고 적습니다.</td></tr>
-<tr><td>서명만 받고 교부를 안 함</td><td>서면으로 적은 계약서 1부를 근로자에게 반드시 건넵니다(제17조 제2항).</td></tr>
+<tr><td data-label="실수">임금을 "월 250만원" 한 줄로 적음</td><td data-label="바로잡는 방법">기본급·수당·상여로 나누고, 계산방법과 지급일을 함께 적습니다.</td></tr>
+<tr><td data-label="실수">수습기간 감액 조건을 안 봄</td><td data-label="바로잡는 방법">1년 이상 계약, 수습 시작 후 3개월 이내, 최저임금의 90% 이상, 단순노무 제외를 모두 확인합니다.</td></tr>
+<tr><td data-label="실수">알바인데 주휴·연차 조항을 그대로 넣음</td><td data-label="바로잡는 방법">4주 평균 1주 15시간 이상인지 먼저 확인하고, 미만이면 적용하지 않는다고 적습니다.</td></tr>
+<tr><td data-label="실수">서명만 받고 교부를 안 함</td><td data-label="바로잡는 방법">서면으로 적은 계약서 1부를 근로자에게 반드시 건넵니다(제17조 제2항).</td></tr>
 </tbody>
 </table>
 </div>
@@ -331,7 +550,7 @@
       <p>근로계약서·견적서·거래명세서·위임장·회의록·인수인계서를 Word·Excel·인쇄용 PDF로 무료 제공합니다.</p>
     </div>
     <nav aria-label="사이트 안내">
-      <a href="../calculators/hr-work-calc.html">계산기</a>
+      <a href="../calculators/hr-work-calc.html?tab=leave">계산기</a>
       <a href="../about.html">사이트 소개</a>
       <a href="../contact.html">광고·제휴 문의</a>
       <a href="../privacy.html">개인정보·쿠키 처리방침</a>
