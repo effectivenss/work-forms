@@ -176,7 +176,7 @@
         </div>
         <div class="field-row">
           <div class="field">
-            <label for="lic-holi">기간 중 공휴일 (직접 입력)</label>
+            <label for="lic-holi">기간 중 공휴일</label>
             <input id="lic-holi" type="number" inputmode="numeric" min="0" step="1" value="0">
           </div>
           <div class="field">
@@ -196,7 +196,7 @@
         <p class="res-main" id="lic-main">3일</p>
         <p class="res-note" id="lic-note">평일 3일 − 공휴일 0일</p>
         <ul class="res-list">
-          <li class="res-row"><span class="k">전체 기간</span><span class="v" id="lic-span">3일 (2026.12.28 ~ 2026.12.30)</span></li>
+          <li class="res-row"><span class="k">휴가 기간</span><span class="v" id="lic-span">12.28 ~ 12.30 (3일)</span></li>
           <li class="res-row"><span class="k">주말을 뺀 평일</span><span class="v" id="lic-week">3일</span></li>
           <li class="res-row"><span class="k">계산한 차감일</span><span class="v" id="lic-used">3일</span></li>
           <li class="res-row is-total"><span class="k">사용 후 남는 연차</span><span class="v" id="lic-left">12일</span></li>
@@ -271,7 +271,8 @@
     $('lic-note').textContent = (isHalfType && span === 1)
       ? '반차 0.5일 (하루짜리 휴가)'
       : '평일 ' + week + '일 − 공휴일 ' + holi + '일';
-    $('lic-span').textContent = span + '일 (' + fmtDate(s) + ' ~ ' + fmtDate(e) + ')';
+    var shortDate = function (d) { return (d.getUTCMonth() + 1) + '.' + pad(d.getUTCDate()); };
+    $('lic-span').textContent = shortDate(s) + ' ~ ' + shortDate(e) + ' (' + span + '일)';
     $('lic-week').textContent = week + '일';
     $('lic-used').textContent = fmt(used);
     $('lic-left').textContent = fmt(left);
