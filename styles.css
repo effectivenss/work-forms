@@ -1109,6 +1109,7 @@ body { font-size: 17px; line-height: 1.8; letter-spacing: -0.012em; }
   overflow: hidden;
   box-sizing: border-box;
 }
+.cp-ad-box[hidden] { display: none !important; }
 .cp-ad-box .cp-ad-badge {
   display: block;
   margin: 0 0 8px;
@@ -1117,10 +1118,26 @@ body { font-size: 17px; line-height: 1.8; letter-spacing: -0.012em; }
 }
 .cp-ad-box .cp-widget-wrap {
   width: 100%; max-width: 100%;
+  position: relative;
+  min-height: 140px;
   overflow: hidden;
 }
 .cp-ad-box .cp-widget-wrap ins { max-width: 100%; }
 .cp-ad-box .cp-widget-wrap iframe { max-width: 100%; border: 0; }
+.cp-ad-box .cp-widget-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 140px;
+  padding: 12px;
+  border-radius: 10px;
+  background: rgba(12, 29, 54, .04);
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.5;
+  text-align: center;
+}
+.cp-ad-box .cp-widget-wrap[data-cp-state="ready"] .cp-widget-status { display: none; }
 .cp-ad-box .cp-disclosure {
   margin: 10px 0 0;
   font-size: 12px; font-weight: 500; line-height: 1.55; letter-spacing: -0.005em;
