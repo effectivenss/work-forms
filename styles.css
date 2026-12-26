@@ -1130,3 +1130,335 @@ body { font-size: 17px; line-height: 1.8; letter-spacing: -0.012em; }
 @media (max-width: 560px) {
   .cp-ad-box { padding: 12px 12px 10px; margin: 26px 0 4px; }
 }
+
+
+/* ==========================================================================
+   REPORT EDITION · 디자인 전문화 리뉴얼 (2026-12-26)
+   권위 있는 비즈니스·금융·정책 리포트 톤
+   · 슬레이트 리포트 페이퍼 + 사이트 시그니처(--brand) · 포인트 컬러(--accent) 유지
+   · 수치 요약 박스(KPI) · 리포트 표·요약 카드·목차 · 계산기 데이터 패널 강조
+   ========================================================================== */
+:root {
+  --bg: #f1f4f9;
+  --surface: #ffffff;
+  --ink: #0d1626;
+  --muted: #51607a;
+  --border: #d8e0eb;
+  --border-strong: #b4c0d3;
+  --line-soft: #e7ecf4;
+  --warm-soft: #edf1f7;
+  --radius: 16px;
+  --radius-sm: 12px;
+  --measure: 750px;
+  --shadow: 0 1px 2px rgba(9, 18, 36, .05), 0 14px 34px -24px rgba(9, 18, 36, .28);
+  --shadow-hover: 0 2px 4px rgba(9, 18, 36, .06), 0 26px 50px -26px rgba(9, 18, 36, .36);
+  --report-rule: color-mix(in srgb, var(--brand) 16%, var(--border));
+}
+
+body:not(.print-body) { color: var(--ink); background: var(--bg); }
+
+/* 헤더 — 리포트 마스트헤드 */
+.site-header {
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .9), 0 16px 34px -30px rgba(9, 18, 36, .6);
+}
+.site-nav a { font-weight: 600; letter-spacing: -0.01em; }
+.site-nav a.nav-contact { font-weight: 700; }
+
+/* 히어로 — 리포트 그리드 텍스처 + 시그니처 글로우 */
+.hero, .calc-hero {
+  background:
+    linear-gradient(rgba(255, 255, 255, .055) 1px, transparent 1px) 0 0 / 100% 52px,
+    linear-gradient(90deg, rgba(255, 255, 255, .05) 1px, transparent 1px) 0 0 / 52px 100%,
+    radial-gradient(circle at 88% -14%, color-mix(in srgb, var(--accent) 66%, transparent), transparent 48%),
+    radial-gradient(circle at 0% 112%, color-mix(in srgb, var(--accent-2) 28%, transparent), transparent 46%),
+    linear-gradient(var(--hero-deg), var(--hero-a) 0%, var(--hero-b) 100%);
+}
+.hero::after, .calc-hero::after { height: 4px; }
+.hero .eyebrow, .calc-hero .eyebrow { font-size: .72rem; font-weight: 800; letter-spacing: .2em; }
+.hero-points li { background: rgba(255, 255, 255, .09); border-color: rgba(255, 255, 255, .26); font-weight: 600; letter-spacing: 0; }
+
+/* 섹션 헤드 */
+.section-head { border-bottom: 1px solid var(--report-rule); }
+.section-head h2 { letter-spacing: -0.04em; }
+.section-head span { letter-spacing: 0; }
+
+/* 주제·글 카드 — 화이트 리포트 카드 + 시그니처 상단 룰 */
+.cat-card, .post-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--accent);
+  box-shadow: var(--shadow);
+}
+.cat-card:hover, .post-card:hover { border-color: var(--border); border-top-color: var(--accent); box-shadow: var(--shadow-hover); }
+.post-card { overflow: hidden; }
+.post-card::before { display: none; }
+.post-card h3 { color: var(--brand); letter-spacing: -0.03em; }
+.cat-card h3 { letter-spacing: -0.025em; }
+.badge { border-radius: 6px; font-weight: 800; letter-spacing: .045em; }
+
+/* 검색·필터 */
+.search-box input { border: 1px solid var(--border-strong); border-radius: 12px; box-shadow: inset 0 1px 2px rgba(9, 18, 36, .05); }
+.chip { border-radius: 8px; font-weight: 700; }
+.result-count { letter-spacing: 0; }
+
+/* 글(아티클) — 리포트 본문 위계 */
+.post { border: 1px solid var(--border); box-shadow: var(--shadow); }
+.post-header h1 { letter-spacing: -0.048em; }
+.post-lead { color: color-mix(in srgb, var(--ink) 84%, var(--muted)); }
+.post .post-meta { letter-spacing: 0; }
+.post-note { background: var(--warm-soft); border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0; color: var(--muted); }
+.post-body section[id^="s"] > h2 {
+  border-left: 4px solid var(--accent);
+  padding-left: 14px;
+  border-bottom: 2px solid color-mix(in srgb, var(--accent) 42%, var(--border));
+  letter-spacing: -0.035em;
+}
+.post-body h3 { letter-spacing: -0.025em; }
+.post-thumb img, .post-figure img {
+  border-radius: 14px; border-color: var(--border);
+  box-shadow: 0 2px 4px rgba(9, 18, 36, .05), 0 22px 46px -30px rgba(9, 18, 36, .42);
+}
+
+/* 수치 요약 박스(KPI) — 화이트 스탯 카드 2×2 그리드 + 탭룰러 숫자 */
+.kpi-grid { gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.kpi {
+  position: relative; overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 0;
+  border-radius: 14px;
+  padding: 18px 18px 16px;
+  box-shadow: 0 1px 2px rgba(9, 18, 36, .04), 0 14px 30px -24px rgba(9, 18, 36, .4);
+}
+.kpi::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 4px;
+  background: linear-gradient(90deg, var(--accent) 0%, var(--accent-2) 100%);
+}
+.kpi-label { margin-bottom: 8px; font-size: .72rem; font-weight: 800; letter-spacing: .055em; color: var(--accent-ink); }
+.kpi strong {
+  font-size: clamp(1.1rem, 2.1vw, 1.42rem); line-height: 1.28; font-weight: 800;
+  letter-spacing: -0.04em; color: var(--brand); font-variant-numeric: tabular-nums;
+}
+.kpi small { margin-top: 6px; font-size: .75rem; color: var(--muted); line-height: 1.55; }
+
+/* 요약 콜아웃 — 화이트 이그제큐티브 서머리 카드 */
+.callout {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 14px 14px 0;
+  padding: 18px 20px;
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(9, 18, 36, .04), 0 14px 30px -26px rgba(9, 18, 36, .4);
+}
+.callout > strong:first-child { display: block; margin-bottom: 8px; font-size: .76rem; font-weight: 800; letter-spacing: .1em; color: var(--accent-ink); }
+.callout p strong:first-child, .callout li strong:first-child { display: inline; margin-bottom: 0; font-size: inherit; font-weight: 700; letter-spacing: 0; color: inherit; }
+.callout.warn { background: var(--warn-bg); border-color: color-mix(in srgb, var(--warn-border) 45%, #fff); border-left-color: var(--warn-border); }
+.callout.warn strong:first-child { color: var(--warn-ink); }
+
+/* 목차 — 박스형 CONTENTS 패널 */
+.toc {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--brand);
+  border-radius: 14px;
+  padding: 18px 22px 16px;
+  box-shadow: 0 1px 2px rgba(9, 18, 36, .04), 0 14px 30px -26px rgba(9, 18, 36, .4);
+}
+.toc strong { padding-bottom: 10px; margin-bottom: 8px; border-bottom: 1px solid var(--line-soft); font-size: .76rem; letter-spacing: .12em; color: var(--brand); }
+.toc ol { padding-left: 1.5em; }
+.toc li { margin: .25em 0; }
+.toc li::marker { color: var(--accent); font-weight: 800; font-variant-numeric: tabular-nums; }
+.toc a { color: var(--ink); font-weight: 550; }
+.toc a:hover { color: var(--brand); }
+
+/* 데이터 표 — 데스크톱 리포트 표 */
+@media (min-width: 641px) {
+  .table-wrap {
+    border: 1px solid var(--border); border-radius: 14px;
+    box-shadow: 0 1px 2px rgba(9, 18, 36, .04), 0 16px 34px -28px rgba(9, 18, 36, .4);
+  }
+  .table-wrap caption { padding-bottom: 2px; color: var(--accent-ink); font-weight: 700; }
+  .table-wrap th { padding: 13px 14px; font-size: .8rem; letter-spacing: .03em; box-shadow: inset 0 -3px 0 var(--accent); }
+  .table-wrap td { padding: 12px 14px; }
+  .table-wrap tbody tr:hover td { background: color-mix(in srgb, var(--accent-soft) 36%, var(--surface)); }
+}
+
+/* 출처·공식 안내·면책 */
+.official-links {
+  background: var(--surface); border: 1px solid var(--border);
+  border-left: 4px solid var(--accent); border-radius: 0 14px 14px 0;
+}
+.official-links strong { color: var(--accent-ink); }
+.post-footer { border-top: 1px solid var(--border); }
+.source-list a { color: var(--brand); }
+.disclosure { background: var(--warm-soft); border-radius: 12px; }
+.disclaimer { color: var(--muted); }
+.post-nav li { border-top-color: var(--line-soft); }
+.more-wrap > h2, .more-dl h2 { letter-spacing: -0.03em; }
+
+/* 계산기 홈 배너·안내 CTA */
+.calc-promo { border-radius: 18px; box-shadow: 0 2px 4px rgba(9, 18, 36, .06), 0 28px 50px -30px rgba(9, 18, 36, .55); }
+@media (min-width: 561px) { .calc-promo { padding: 26px 28px; } }
+.calc-promo .promo-kicker {
+  display: inline-block; padding: 3px 10px; margin-bottom: 8px; border-radius: 999px;
+  background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .24);
+  color: var(--accent-bright); letter-spacing: .09em;
+}
+.calc-promo strong { letter-spacing: -0.03em; }
+.calc-promo .promo-btn { border-radius: 10px; box-shadow: 0 10px 22px -12px rgba(0, 0, 0, .5); }
+.calc-cta {
+  background: color-mix(in srgb, var(--accent-soft) 55%, var(--surface));
+  border: 1px solid var(--border); border-left: 4px solid var(--accent);
+  border-radius: 0 14px 14px 0;
+}
+.calc-cta a { border-radius: 9px; }
+
+/* 계산기 화면 — 입력 카드 + 딥 네이비 데이터 패널 */
+.calc-shell { max-width: 1020px; }
+.calc-tabs { border-bottom: 1px solid var(--border); }
+.calc-tab { border-radius: 12px 12px 0 0; font-weight: 700; }
+.calc-tab[aria-selected="true"] { box-shadow: inset 0 3px 0 var(--accent); }
+.calc-card, .calc-result { border-radius: 16px; }
+.calc-card {
+  border: 1px solid var(--border); border-top: 4px solid var(--accent);
+  box-shadow: 0 1px 2px rgba(9, 18, 36, .05), 0 20px 44px -30px rgba(9, 18, 36, .45);
+}
+.calc-card h2 { display: flex; align-items: center; gap: 9px; letter-spacing: -0.025em; }
+.calc-card h2::before {
+  content: ""; flex: none; width: 4px; height: 1.05em; border-radius: 2px;
+  background: linear-gradient(180deg, var(--accent), var(--accent-2));
+}
+.calc-result, .ic-result {
+  position: relative; overflow: hidden;
+  background:
+    radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--accent) 42%, transparent), transparent 56%),
+    linear-gradient(160deg, var(--brand) 0%, color-mix(in srgb, var(--brand) 70%, #000) 100%);
+  border: 0;
+  color: #fff;
+  box-shadow: 0 2px 4px rgba(9, 18, 36, .08), 0 28px 52px -30px rgba(9, 18, 36, .65);
+}
+.calc-result::before, .ic-result::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px;
+  background: linear-gradient(90deg, var(--accent) 0%, var(--accent-2) 50%, var(--accent-bright) 100%);
+}
+.calc-result .res-kicker, .ic-result .res-kicker { color: var(--accent-bright); }
+.calc-result .res-main, .ic-result .res-main { color: #fff; }
+.calc-result .res-main small, .ic-result .res-main small { color: rgba(255, 255, 255, .72); }
+.calc-result .res-note, .ic-result .res-note { color: rgba(255, 255, 255, .74); }
+.calc-result .res-list, .ic-result .res-list { border-top-color: rgba(255, 255, 255, .2); }
+.calc-result .res-row, .ic-result .res-row { border-bottom-color: rgba(255, 255, 255, .13); color: rgba(255, 255, 255, .8); }
+.calc-result .res-row .k, .ic-result .res-row .k { color: rgba(255, 255, 255, .72); }
+.calc-result .res-row .v, .ic-result .res-row .v { color: #fff; }
+.calc-result .res-row.is-total .k, .ic-result .res-row.is-total .k { color: #fff; }
+.calc-result .res-row.is-total .v, .ic-result .res-row.is-total .v { color: var(--accent-bright); font-size: 1.08rem; }
+.calc-result .verdict, .ic-result .verdict { background: rgba(255, 255, 255, .1); border-left-color: var(--accent-bright); color: #fff; }
+.calc-result .verdict.is-warn, .ic-result .verdict.is-warn { background: rgba(245, 158, 11, .2); border-left-color: #fbbf24; color: #fde68a; }
+.calc-result .bar-row .bar-top strong, .ic-result .bar-row .bar-top strong { color: rgba(255, 255, 255, .92); }
+.calc-result .bar-row .bar-top span, .ic-result .bar-row .bar-top span { color: #fff; }
+.calc-result .bar-track, .ic-result .bar-track { background: rgba(255, 255, 255, .16); }
+.calc-result .bar-fill, .ic-result .bar-fill { background: linear-gradient(90deg, var(--accent-2), var(--accent-bright)); }
+.calc-result .bar-fill.b, .ic-result .bar-fill.b { background: var(--accent-bright); }
+.calc-result .calc-alert, .ic-result .calc-alert { background: rgba(255, 247, 230, .97); color: var(--warn-ink); }
+.ic-box .ic-result .ic-subpanel + .ic-subpanel { border-top-color: rgba(255, 255, 255, .2); }
+.ic-box .ic-result .ic-subpanel h3 { color: #fff; }
+.ic-box .ic-result .ic-subpanel h3 .tag { background: var(--accent-bright); color: #0d1626; }
+
+/* 계산기 입력 필드·프리셋·탭 */
+.field label, .field .label { color: var(--ink); letter-spacing: -0.01em; }
+.field input, .field select {
+  border: 1px solid var(--border-strong); border-radius: 10px; background: #fff;
+  box-shadow: inset 0 1px 2px rgba(9, 18, 36, .05);
+}
+.seg { border-radius: 10px; }
+.seg button { font-weight: 650; }
+.preset-btn { border-radius: 999px; }
+.preset-btn.is-on { box-shadow: 0 6px 14px -10px rgba(9, 18, 36, .6); }
+.calc-disclaimer {
+  background: var(--warm-soft); border-left: 3px solid var(--border-strong);
+  color: var(--muted);
+}
+
+/* 인라인 계산기 박스 */
+.ic-box {
+  border: 1px solid var(--border-strong); border-radius: 18px;
+  box-shadow: 0 2px 4px rgba(9, 18, 36, .05), 0 28px 54px -34px rgba(9, 18, 36, .5);
+}
+.ic-box .ic-head { border-top: 4px solid var(--accent); }
+.ic-head strong { letter-spacing: -0.025em; }
+.ic-box .ic-result { border-radius: 14px; }
+.ic-foot { background: var(--warm-soft); border-top-color: var(--border); }
+
+/* 소개·문의·방침 페이지 */
+.page-card { border: 1px solid var(--border); box-shadow: var(--shadow); }
+.page-card h1 { letter-spacing: -0.045em; }
+.page-card h2 { border-bottom: 2px solid color-mix(in srgb, var(--accent) 42%, var(--border)); }
+.contact-box { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 0 14px 14px 0; }
+
+/* 푸터 */
+.footer-brand { padding-bottom: 14px; border-bottom: 1px solid rgba(255, 255, 255, .12); }
+
+/* 쿠팡 배너 박스 */
+.cp-ad-box { border-color: var(--border); border-radius: 14px; }
+
+/* 모바일 보정 */
+@media (max-width: 720px) {
+  .post-body section[id^="s"] > h2 { padding-left: 11px; border-left-width: 3px; }
+  .kpi { padding: 16px 15px 14px; }
+  .callout { padding: 15px 16px; }
+  .toc { padding: 16px 16px 14px; }
+  .ic-box .ic-result { border-radius: 12px; }
+}
+@media (max-width: 400px) {
+  .kpi-grid { grid-template-columns: 1fr; }
+}
+
+/* ==========================================================================
+   REPORT EDITION · 양식노트 다운로드 UI 강조 (2026-12-26)
+   · 문서 카드(파일 유형 배지 + 상단 룰) · 내려받기 버튼형 CTA · 관련 양식 패널
+   ========================================================================== */
+.dl-grid { gap: 14px; }
+.dl-card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--accent);
+  border-radius: 14px;
+  padding: 18px 18px 16px;
+  box-shadow: 0 1px 2px rgba(9, 18, 36, .05), 0 16px 34px -26px rgba(9, 18, 36, .4);
+}
+.dl-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow: 0 2px 4px rgba(9, 18, 36, .06), 0 24px 46px -26px rgba(9, 18, 36, .45);
+  color: inherit;
+}
+.dl-card.is-print { border-style: solid; border-top-style: dashed; }
+.dl-card .file-badge { border-radius: 5px; letter-spacing: .06em; font-size: .67rem; padding: 4px 8px; }
+.dl-card strong { font-size: 1rem; letter-spacing: -0.025em; color: var(--brand); }
+.dl-card .dl-cta {
+  display: block; margin-top: auto; padding: 10px 12px; border-radius: 9px;
+  background: var(--accent-soft); color: var(--accent-ink);
+  font-size: .8rem; font-weight: 700; text-align: center; line-height: 1.45;
+  transition: background .15s ease, color .15s ease;
+}
+.dl-card:hover .dl-cta { background: var(--accent); color: #fff; }
+.related-forms {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 16px 16px 0;
+  padding: 22px 24px 10px;
+  box-shadow: 0 1px 2px rgba(9, 18, 36, .04), 0 16px 34px -28px rgba(9, 18, 36, .35);
+}
+.related-forms h2 { letter-spacing: -0.03em; }
+.related-forms li { padding: 12px 0; }
+.related-forms .rel-files a { color: var(--accent-ink); }
+.print-toolbar button { border-radius: 10px; }
+
+@media (max-width: 720px) {
+  .dl-card { padding: 16px 15px 14px; }
+  .related-forms { padding: 18px 16px 8px; }
+}
