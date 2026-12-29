@@ -1523,3 +1523,19 @@ body:not(.print-body) { color: var(--ink); background: var(--bg); }
 @media (prefers-reduced-motion: reduce) {
   .back-to-top { transition: none; transform: none; }
 }
+
+/* ===== 한 줄 결론 (tldr) ===== */
+.callout.tldr { background: linear-gradient(135deg, var(--accent-soft) 0%, #fdf8f3 100%); }
+.callout.tldr p.tldr-intro { font-size: 1.02rem; font-weight: 700; line-height: 1.62; color: var(--brand); margin: 2px 0 8px; }
+.callout.tldr p.tldr-item { font-size: 1.02rem; line-height: 1.6; margin: 0 0 4px; }
+.callout.tldr p.tldr-item:last-of-type { margin-bottom: 0; }
+.callout.tldr p.tldr-intro strong,
+.callout.tldr p.tldr-item strong { color: var(--accent-ink); background: linear-gradient(transparent 60%, #f6d9c5 60%); padding: 0 2px; }
+.callout.tldr p.tldr-core { font-size: 1.07rem; font-weight: 800; line-height: 1.58; letter-spacing: -0.01em; color: var(--brand); background: var(--surface); border: 1px solid var(--border-strong); border-left: 4px solid var(--accent); border-radius: 0 10px 10px 0; padding: 10px 14px; margin: 8px 0 12px; }
+.callout.tldr p.tldr-core strong { color: var(--accent-ink); background: linear-gradient(transparent 60%, #f6d9c5 60%); padding: 0 2px; }
+
+/* ===== 애드센스 슬롯 자리 (승인 전 hidden) ===== */
+.ad-slot { margin: 26px auto; text-align: center; }
+.ad-slot[hidden] { display: none !important; }
+.ad-slot:not([hidden]) { min-height: 280px; }
+@media (max-width: 640px) { .ad-slot:not([hidden]) { min-height: 250px; } }
