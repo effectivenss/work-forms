@@ -67,19 +67,31 @@
     });
   });
 
+  var hubSearchLink = document.querySelector('[data-hub-search]');
+  function syncHubSearchLink() {
+    if (!hubSearchLink || !searchInput) return;
+    var value = (searchInput.value || '').trim();
+    hubSearchLink.href = value
+      ? 'https://bizlifenote.com/?q=' + encodeURIComponent(value)
+      : 'https://bizlifenote.com/';
+  }
+
   if (searchInput) {
     searchInput.addEventListener('input', function () {
       state.query = searchInput.value || '';
       apply();
+      syncHubSearchLink();
     });
     searchInput.addEventListener('keydown', function (event) {
       if (event.key === 'Escape') {
         searchInput.value = '';
         state.query = '';
         apply();
+        syncHubSearchLink();
       }
     });
   }
+  syncHubSearchLink();
 
   // ?cat=카테고리키 로 진입하면 해당 카테고리로 필터
   try {
